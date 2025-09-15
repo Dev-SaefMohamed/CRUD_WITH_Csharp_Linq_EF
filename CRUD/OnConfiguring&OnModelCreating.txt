@@ -1,0 +1,28 @@
+﻿🔑 Why both are protected override void?
+
+EF Core provides built-in methods (virtual).
+
+-override 👉 we replace the default behavior with our own.
+-protected 👉 only this class and its subclasses can access it.
+-void 👉 it doesn’t return anything.
+
+[⚙️ OnConfiguring]
+
+-> Tells EF Core how to connect to the database.
+
+Example: choose provider (SQL Server, SQLite, etc.) + give a connection string.
+
+[🏗️ OnModelCreating]
+
+-> Tells EF Core how to build the model (schema) from classes.
+
+Used for:
+🔗 defining relationships (One-to-Many, Many-to-Many)
+📑 renaming tables, keys
+📝 setting rules like column length or Required
+
+Usually done with [{Fluent API}]
+
+[⚡ Quick difference]:
+=> OnConfiguring = 🌐 Connection setup
+=> OnModelCreating = 🏗️ Model rules/schema

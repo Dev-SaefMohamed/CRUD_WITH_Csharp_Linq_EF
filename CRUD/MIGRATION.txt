@@ -1,0 +1,74 @@
+﻿🚀 EF Core Migrations – Full Guide
+🔑 What is a Migration?
+-> A migration is a snapshot of changes in your models (C# classes) that need to be applied to the database schema.
+-> It creates a history of steps so you can move the database forward or backward safely.
+
+🛠️ Main Commands
+(*)Add-Migration <Name>
+👉 Generates a new migration file.
+-Example: Add-Migration AddEmailToCustomer
+-Creates a file with two main methods:
+
+1-Up() → what changes should be applied (e.g., add column).
+2-Down() → how to revert those changes.
+
+(**)Update-Database
+👉 Applies the latest migrations to the database.
+
+(***)Remove-Migration
+👉 Deletes the last migration if not yet applied to the DB.
+
+(****)Update-Database <MigrationName>
+👉 Rollback or move forward to a specific migration.
+
+📂 Migration File Structure
+
+- {{Each migration file contains}}:
+
+1-Up() → Adds tables, columns, constraints.
+
+2-Down() → Removes or reverts the same changes.
+💡 This makes your database versioned and reversible.
+
+⚡ Workflow Example:
+
+- Change your model (add/remove property, create a new class).
+-- Run Add-Migration Name → EF Core generates SQL code.
+--- Run Update-Database → changes applied to the database.
+
+🏗️ First Migration
+
+-> Usually called InitialCreate.
+-> Creates all tables that match your models at project start.
+
+[[⚠️] Important Notes]
+
+Data Loss Risk: If you rename or remove a property, EF might drop and recreate columns/tables → data could be lost.
+
+Review Migration Files: In big projects, devs manually edit the generated code inside migrations before applying.
+
+Team Projects: Everyone should update their local DB with the latest migrations to avoid conflicts.
+
+
+📑 Cheat Sheet (Quick Commands)
+
+->Add-Migration InitialCreate → create first migration.
+
+-->Update-Database → apply latest changes.
+
+--->Remove-Migration → undo last migration (if not applied).
+
+---->Update-Database MigrationName → go to a specific point in DB history.
+
+
+🎯 Summary
+
+Migrations = Database version control.
+
+Add-Migration = prepare changes.
+
+Update-Database = apply changes.
+
+Down() = rollback changes.
+
+Always review before applying in real projects.

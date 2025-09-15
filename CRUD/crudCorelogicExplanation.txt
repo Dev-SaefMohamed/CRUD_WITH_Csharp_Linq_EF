@@ -1,0 +1,166 @@
+﻿Code Explanation – CRUD Form with Entity Framework
+
+This code represents a Windows Forms application in C# that performs CRUD operations (Create, Read, Update, Delete) on a Customer database using Entity Framework (EF) and LINQ.
+
+1. Fields & Properties
+
+CustomerContext customerDb;
+
+An instance of the EF DbContext.
+
+Responsible for connecting and interacting with the database.
+
+List<Customer> customerList;
+
+A local list that stores customers in memory for display and operations.
+
+private int _custUpdateId;
+
+Holds the ID of the customer currently selected for an update.
+
+private Customer? updateCust;
+
+A nullable reference that stores the actual customer object selected for updating.
+
+2. Constructor
+public Form1()
+{
+    customerDb = new CustomerContext();
+    InitializeComponent();
+    ShowCustomers();
+}
+
+
+Initializes the database context.
+
+Loads all customers immediately when the form starts (ShowCustomers()).
+
+3. ShowCustomers()
+private void ShowCustomers()
+{
+    customerList = customerDb.Customers.Select(c => c).ToList();
+    lblresult.Text = "";
+    cboCustId.Items.Clear();
+
+    foreach (Customer customer in customerList)
+    {
+        lblresult.Text += customer.ToString();
+        cboCustId.Items.Add(customer.CustomerId);
+        cboUpdateById.Items.Add(customer.CustomerId);
+    }
+}
+
+
+Reads all customers from the database using LINQ.
+
+Clears old data.
+
+Updates:
+
+lblresult → shows customer info as text.
+
+cboCustId → dropdown list for delete operation.
+
+cboUpdateById → dropdown list for update operation.
+
+4. Search Operations
+Search by Budget
+customerList = customerDb.Customers
+                         .OrderBy(c => c.CustomerName)
+                         .Where(c => c.Budget > minBudgetSearch)
+                         .Select(c => c)
+                         .ToList();
+
+
+Finds all customers whose budget is greater than the given value.
+
+Orders them alphabetically by CustomerName.
+
+Displays results.
+
+Search by ID
+Customer? cust = customerDb.Customers
+                           .Where(c => c.CustomerId == custId)
+                           .FirstOrDefault()!;
+
+
+Looks for a single customer by CustomerId.
+
+Uses FirstOrDefault() which returns either the customer or null.
+
+Displays the customer if found.
+
+5. Add Operation
+Customer addCustomer = new() 
+{ 
+    CustomerName = txtAddName.Text, 
+    Budget = double.Parse(txtAddBudget.Text) 
+};
+customerDb.Customers.Add(addCustomer);
+customerDb.SaveChanges();
+
+
+Creates a new Customer object.
+
+Adds it to the database.
+
+Saves changes.
+
+Refreshes the customer list.
+
+6. Delete Operation
+Customer? custToDelete = customerDb.Customers.Find(custIdToDelete);
+customerDb.Customers.Remove(custToDelete);
+customerDb.SaveChanges();
+
+
+Gets the selected customer by ID from the dropdown.
+
+Removes them from the database.
+
+Saves changes.
+
+Refreshes the list.
+
+7. Update Operation
+Step 1 – Load customer for editing
+updateCust = customerDb.Customers.Find(_custUpdateId)!;
+txtUpdateName.Text = updateCust.CustomerName;
+txtUpdateBudget.Text = updateCust.Budget.ToString();
+
+
+Fetches the customer based on selected ID.
+
+Fills the update textboxes with existing values.
+
+Step 2 – Save changes
+updateCust.CustomerName = txtUpdateName.Text;
+updateCust.Budget = double.Parse(txtUpdateBudget.Text);
+
+customerDb.Customers.Update(updateCust);
+customerDb.SaveChanges();
+
+
+Updates the object’s properties with new values.
+
+Saves them back to the database.
+
+Refreshes the list.
+
+Summary
+
+This program is a WinForms CRUD system that demonstrates:
+
+Entity Framework DbContext → for database communication.
+
+LINQ queries → for searching, filtering, and ordering.
+
+CRUD operations:
+
+Add → Insert new customers.
+
+Read → Display customer data.
+
+Update → Modify existing customers.
+
+Delete → Remove customers.
